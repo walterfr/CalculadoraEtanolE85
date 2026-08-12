@@ -1,6 +1,7 @@
-# IDE
+# IDE / tooling
 .idea/
 *.iml
+.codegraph/
 
 # Secrets — never commit
 *.keystore

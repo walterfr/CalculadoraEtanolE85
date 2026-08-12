@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Script `android-app/publish.ps1` com atalhos de promoção entre faixas (beta, produção com rollout gradual) via Gradle Play Publisher
+
 - Configuração do Gradle Play Publisher 4.0.0 para publicar no Google Play por linha de comando (faixa padrão `alpha`, envio em AAB)
 - Notas de versão da loja versionadas em `app/src/main/play/release-notes/` nos três idiomas
 - Chave da conta de serviço do Play mantida fora do controle de versão

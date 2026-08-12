@@ -82,11 +82,33 @@ A faixa padrão é **`alpha`** (teste fechado), definida no bloco `play {}` do [
 ./gradlew publishReleaseBundle --track internal
 ```
 
+### Promovendo entre faixas
+
+Depois que uma build é aprovada numa faixa, o mesmo pacote é **promovido** para a próxima sem re-upload nem novo `versionCode`. O script [publish.ps1](android-app/publish.ps1) mapeia cada passo:
+
+```powershell
+./publish.ps1 beta          # promove alpha (teste fechado) -> beta (teste aberto)
+./publish.ps1 prod          # promove beta -> produção, rollout gradual 10%
+./publish.ps1 prod 0.5      # produção, rollout 50%
+./publish.ps1 prod-full     # produção, 100%
+./publish.ps1 upload beta   # sobe uma build NOVA direto (exige bump de versionCode)
+```
+
+Por baixo, usa `promoteReleaseArtifact` (promoção) e `publishReleaseBundle` (upload novo) do GPP. As mesmas flags funcionam direto no Gradle:
+
+```bash
+./gradlew promoteReleaseArtifact --from-track alpha --promote-track beta
+./gradlew promoteReleaseArtifact --promote-track production --release-status inProgress --user-fraction 0.10
+```
+
+Nomes de faixa: `internal` · `alpha` (fechado) · `beta` (aberto) · `production`.
+Rollout em produção é gradual: `--release-status inProgress` + `--user-fraction` (0.0–1.0), depois `--release-status completed` para 100%.
+
 ### Notas de versão
 
 Ficam em `app/src/main/play/release-notes/<locale>/default.txt`, com um arquivo por idioma (`pt-BR`, `en-US`, `es-ES`), acompanhando os idiomas do app. Limite de 500 caracteres por idioma.
 
-> **Acesso de produção:** contas pessoais precisam de um teste fechado com no mínimo **12 testadores por 14 dias contínuos** antes de solicitar a produção. Até lá, apenas as faixas de teste aceitam envios.
+> **Acesso de produção:** contas pessoais precisam de um teste fechado com no mínimo **12 testadores por 14 dias contínuos**. Enquanto o requisito não é cumprido, promover para `production` falha na API — use `beta` (teste aberto) nesse meio-tempo.
 
 ## Estrutura do repositório
 
