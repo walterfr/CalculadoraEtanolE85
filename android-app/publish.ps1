@@ -15,6 +15,7 @@ param(
 )
 
 $gw = Join-Path $PSScriptRoot 'gradlew.bat'
+Set-Location $PSScriptRoot   # gradlew precisa rodar na raiz do projeto Gradle
 
 switch ($Step) {
   'beta' {
